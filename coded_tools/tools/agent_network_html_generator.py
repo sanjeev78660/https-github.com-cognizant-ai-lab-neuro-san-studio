@@ -19,6 +19,7 @@ import json
 import logging
 import os
 import webbrowser
+from collections import deque
 from typing import Any
 from typing import Dict
 
@@ -158,11 +159,11 @@ def generate_html(agent_name: str, network_dict: Dict[str, Any]):
     # Calculate levels using BFS from root nodes
     def calculate_levels():
         levels = {}
-        queue = [(root, 0) for root in root_nodes]
+        queue = deque((root, 0) for root in root_nodes)
         visited = set()
 
         while queue:
-            node_name, level = queue.pop(0)
+            node_name, level = queue.popleft()
 
             if node_name in visited:
                 continue
