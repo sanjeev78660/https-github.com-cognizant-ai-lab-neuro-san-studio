@@ -105,4 +105,4 @@ See our [Contributing Guide](CONTRIBUTING.md) for details.
 
 ---
 
-Thank you for being part of the Neuro SAN community! 🚀
+Thank you for being part of the Neuro SAN community!
