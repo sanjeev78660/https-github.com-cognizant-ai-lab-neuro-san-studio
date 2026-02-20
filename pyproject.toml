@@ -65,9 +65,5 @@ exclude_lines = [
     "if __name__ == .__main__.",
 ]
 
-[tool.coverage.integration]
-source = ["coded_tools/tools/now_agents"]
-fail_under = 85
-
 [tool.coverage.html]
 directory = "htmlcov"

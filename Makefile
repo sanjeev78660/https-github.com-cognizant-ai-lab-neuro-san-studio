@@ -96,6 +96,7 @@ test-integration: install
 
 test-integration-coverage: venv-guard ## Run integration tests with coverage (85% minimum for integration workflows)
 	python -m pytest tests/ -v \
+		-o "addopts=" \
 		--cov=coded_tools/tools/now_agents \
 		--cov-report=term-missing \
 		--cov-fail-under=85 \
@@ -103,6 +104,7 @@ test-integration-coverage: venv-guard ## Run integration tests with coverage (85
 
 test-all-coverage: lint ## Run all tests (unit + integration) with combined coverage
 	python -m pytest tests/ -v \
+		-o "addopts=" \
 		--cov=coded_tools,run.py \
 		--cov-report=term-missing \
 		--cov-report=html
