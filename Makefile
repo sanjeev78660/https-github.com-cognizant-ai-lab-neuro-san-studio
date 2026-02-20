@@ -1,4 +1,4 @@
-.PHONY: help venv install activate venv-guard lint lint-tests format format-tests
+.PHONY: help venv install activate venv-guard lint lint-tests format format-tests test-integration-coverage test-all-coverage
 SOURCES := run.py apps coded_tools
 TESTS   := tests
 .DEFAULT_GOAL := help
@@ -93,6 +93,19 @@ test-integration: install
 	export AGENT_MANIFEST_FILE=registries/manifest.hocon && \
 	export AGENT_TEMPORARY_NETWORK_UPDATE_PERIOD_SECONDS=5 && \
 	pytest -s -m "integration" --timer-top-n 100
+
+test-integration-coverage: venv-guard ## Run integration tests with coverage (85% minimum for integration workflows)
+	python -m pytest tests/ -v \
+		--cov=coded_tools/tools/now_agents \
+		--cov-report=term-missing \
+		--cov-fail-under=85 \
+		-m "integration"
+
+test-all-coverage: lint ## Run all tests (unit + integration) with combined coverage
+	python -m pytest tests/ -v \
+		--cov=coded_tools,run.py \
+		--cov-report=term-missing \
+		--cov-report=html
 
 help: ## Show this help message and exit
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | \
