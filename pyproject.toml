@@ -57,3 +57,13 @@ markers = [
 
 [tool.coverage.run]
 omit = ["tests/*", "*/venv/*"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.",
+]
+
+[tool.coverage.html]
+directory = "htmlcov"
